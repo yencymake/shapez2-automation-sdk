@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(EnableFixtureExtensions)' == 'true'">
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts\build-fixture\obj\Shapez2AutomationBridge\</BaseIntermediateOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**\*;bin\**\*</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

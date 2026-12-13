@@ -1,0 +1,22 @@
+{
+  "matrix": {"platformRotation": [0, 1, 2, 3], "shape": ["CrRgSbWy", "CrCrCrCr"]},
+  "steps": [
+    {
+      "name": "create", "op": "create_fixture_batch",
+      "parameters": {
+        "confirmCreate": true,
+        "fixturesJson": {"fixtures": [{
+          "platformDefinition": "Foundation_1x1", "x": 12000, "y": 12000, "z": 0,
+          "rotation": "${matrix.platformRotation}",
+          "buildings": [{"definition": "SandboxItemProducerDefaultInternalVariant", "x": 4, "y": 4, "z": 0, "rotation": 0, "resourceItemCode": "${matrix.shape}"}]
+        }]}
+      },
+      "assert": [{"path": "data.state", "equals": "succeeded"}]
+    },
+    {
+      "name": "observe", "op": "building_io_snapshot",
+      "parameters": {"islandIds": "${steps.create.data.createdIslandIds.0}", "limit": 20},
+      "assert": [{"path": "data.buildings.0.definition", "equals": "SandboxItemProducerDefaultInternalVariant"}]
+    }
+  ]
+}

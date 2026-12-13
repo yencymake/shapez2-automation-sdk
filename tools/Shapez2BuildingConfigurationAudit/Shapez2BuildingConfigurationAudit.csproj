@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><PackageReference Include="ICSharpCode.Decompiler" Version="9.1.0.7988" /></ItemGroup>
+  <ItemGroup><Compile Include="../../src/Shapez2AutomationBridge/testing/GeneratorQuota/NativeGeneratorQuotaContract.cs" Link="NativeGeneratorQuotaContract.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../../src/Shapez2AutomationBridge/Compatibility/NativeBuildingEditCompatibility.cs" Link="NativeBuildingEditCompatibility.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../../src/Shapez2AutomationBridge/Compatibility/NativeConnectorContract.cs" Link="NativeConnectorContract.cs" /></ItemGroup>
+  <ItemGroup><Using Include="Shapez2AutomationBridge" /></ItemGroup>
+</Project>

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shapez2-automation.local/schemas/capabilities.schema.json",
+  "title": "Shapez 2 Automation Capabilities",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "bridge",
+    "root",
+    "requiredTestSaveName",
+    "commandCount",
+    "commands"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bridge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiredTestSaveName": {
+      "type": "string"
+    },
+    "commandCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commandDescriptor"
+      }
+    }
+  },
+  "$defs": {
+    "commandDescriptor": {
+      "type": "object",
+      "required": [
+        "op",
+        "cli",
+        "phase",
+        "category",
+        "stability",
+        "controlPath",
+        "requiresWrite",
+        "destructive",
+        "summary",
+        "parameters"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cli": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "meta",
+            "menu",
+            "session",
+            "target-session"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "meta",
+            "menu",
+            "game-session",
+            "ui",
+            "screenshot",
+            "fixture"
+          ]
+        },
+        "stability": {
+          "type": "string",
+          "enum": [
+            "stable",
+            "experimental"
+          ]
+        },
+        "controlPath": {
+          "type": "string",
+          "enum": [
+            "game-event",
+            "game-controller",
+            "mod-service",
+            "ui-input",
+            "fixture-only",
+            "read-only",
+            "legacy-duplicate"
+          ]
+        },
+        "requiresWrite": {
+          "type": "boolean"
+        },
+        "destructive": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

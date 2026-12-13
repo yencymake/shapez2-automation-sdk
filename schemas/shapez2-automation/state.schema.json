@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shapez2-automation.local/schemas/state.schema.json",
+  "title": "Shapez 2 Automation State Snapshot",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "bridge",
+    "bridgeInstanceId",
+    "bridgeProcessId",
+    "bridgeStartedUnixMs",
+    "phase",
+    "heartbeatUnixMs",
+    "sessionReady",
+    "mainMenuReady",
+    "requiredTestSaveName",
+    "targetTestSaveLoaded",
+    "writeCommandsAllowed",
+    "runtimeConditions",
+    "unixMs"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bridge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bridgeInstanceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bridgeProcessId": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bridgeStartedUnixMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "mod-loaded",
+        "main-menu-initializing",
+        "main-menu-ready",
+        "game-session-loading",
+        "game-session-ready",
+        "target-session-ready"
+      ]
+    },
+    "heartbeatUnixMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sessionReady": {
+      "type": "boolean"
+    },
+    "mainMenuReady": {
+      "type": "boolean"
+    },
+    "requiredTestSaveName": {
+      "type": "string"
+    },
+    "targetTestSaveLoaded": {
+      "type": "boolean"
+    },
+    "writeCommandsAllowed": {
+      "type": "boolean"
+    },
+    "runtimeConditions": {
+      "$ref": "runtime-conditions-snapshot.schema.json"
+    },
+    "placement": {
+      "type": "object",
+      "required": [
+        "available",
+        "hasActivePlacer",
+        "kind"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "hasActivePlacer": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "unavailable",
+            "none",
+            "island-blueprint",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "unixMs": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": true
+}

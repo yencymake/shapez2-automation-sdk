@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>Shapez2Automation.Sdk.Tests</AssemblyName>
+    <RootNamespace>Shapez2Automation.Sdk.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Session/Shapez2Automation.Session.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Cli/Shapez2Automation.Cli.csproj" />
+    <ProjectReference Include="../../tools/Shapez2AutomationTooling/Shapez2AutomationTooling.csproj" />
+    <ProjectReference Include="../../tools/Shapez2AutomationSessionProbeFixture/Shapez2AutomationSessionProbeFixture.csproj" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/RuntimeConditionComparison.cs" Link="Contracts/RuntimeConditionComparison.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/BridgeCommandFailure.cs" Link="Contracts/BridgeCommandFailure.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/BuildingEditInput.cs" Link="Contracts/BuildingEditInput.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/IslandBatchContract.cs" Link="Contracts/IslandBatchContract.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Boot/DirectTestSaveBootPolicy.cs" Link="Contracts/DirectTestSaveBootPolicy.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Transport/QueuedCommandCompletion.cs" Link="Contracts/QueuedCommandCompletion.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/ViewportPositionPrecision.cs" Link="Contracts/ViewportPositionPrecision.cs" />
+    <Compile Include="../../src/Shapez2AutomationModGate/ModGatePolicy.cs" Link="Contracts/ModGatePolicy.cs" />
+    <Compile Include="../../src/Shapez2AutomationModGate/ModGateLocalization.cs" Link="Contracts/ModGateLocalization.cs" />
+    <Using Include="Shapez2Automation" />
+    <Using Include="Shapez2AutomationBridge" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+{
+  "label": "demo-source-trash",
+  "platformDefinition": "Foundation_1x1",
+  "x": 12500,
+  "y": 12500,
+  "z": 0,
+  "rotation": 0,
+  "buildings": [
+    {
+      "definition": "SandboxItemProducerDefaultInternalVariant",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "definition": "TrashDefaultInternalVariant",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "rotation": 0
+    }
+  ]
+}

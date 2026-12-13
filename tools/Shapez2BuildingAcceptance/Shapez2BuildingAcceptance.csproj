@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><NoWarn>$(NoWarn);CS0618</NoWarn></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Session/Shapez2Automation.Session.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Cli/Shapez2Automation.Cli.csproj" />
+    <Compile Include="../../src/Shapez2Automation.Contracts/FeatureServiceRegistry.cs" Link="Contracts/FeatureServiceRegistry.cs" />
+    <Compile Include="../../src/Shapez2Automation.Contracts/FeatureServiceSdk.cs" Link="Contracts/FeatureServiceSdk.cs" />
+    <Compile Include="../Shapez2AutomationTooling/LoggedProcess.cs" Link="LoggedProcess.cs" />
+    <Compile Include="../Shapez2AutomationTooling/BridgeArtifactProfile.cs" Link="BridgeArtifactProfile.cs" />
+    <GameSdkFile Include="$(SPZ2_PATH)/Game*.dll;$(SPZ2_PATH)/Core*.dll;$(SPZ2_PATH)/Unity*.dll;$(SPZ2_PATH)/SPZGameAssembly.dll;$(SPZ2_PATH)/Newtonsoft.Json.dll;$(SPZ2_PATH)/ALINE.dll" />
+    <Reference Include="@(GameSdkFile)"><HintPath>%(Identity)</HintPath></Reference>
+    <Reference Include="ShapezShifter"><HintPath>$(SPZ2_SHIFTER)</HintPath></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(SPZ2_WORKSHOP_CONTENT)/3542712030/MonoMod.RuntimeDetour.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

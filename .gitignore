@@ -1,0 +1,13 @@
+bin/
+obj/
+logs/
+.vs/
+artifacts/
+tmp/
+scratch/
+__pycache__/
+*.pyc
+*.user
+*.suo
+*.zip
+!*.sln

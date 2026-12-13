@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <PublicizeAll>true</PublicizeAll>
+    <Optimize>true</Optimize>
+    <RootNamespace>Shapez2Automation.NativeSdk</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shapez2NativeSdkReference" />
+    <Reference Include="Core"><HintPath>$(SPZ2_PATH)/Core.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(SPZ2_PATH)/Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="Game.Core"><HintPath>$(SPZ2_PATH)/Game.Core.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Content"><HintPath>$(SPZ2_PATH)/Game.Core.Content.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Coordinates"><HintPath>$(SPZ2_PATH)/Game.Core.Coordinates.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Map.Simulation"><HintPath>$(SPZ2_PATH)/Game.Core.Map.Simulation.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Simulation"><HintPath>$(SPZ2_PATH)/Game.Core.Simulation.dll</HintPath></Reference>
+    <Reference Include="Game.Content.Features"><HintPath>$(SPZ2_PATH)/Game.Content.Features.dll</HintPath></Reference>
+    <Reference Include="Game.Content"><HintPath>$(SPZ2_PATH)/Game.Content.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SPZ2_PATH)/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="SPZGameAssembly"><HintPath>$(SPZ2_PATH)/SPZGameAssembly.dll</HintPath></Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NativeSdkSourceDirectory>$(MSBuildThisFileDirectory)</NativeSdkSourceDirectory>
+  </PropertyGroup>
+  <!-- Stamp the sources actually compiled, not files read later by a model builder. -->
+  <Target Name="NativeSdkCostSourceIdentity" BeforeTargets="GetAssemblyAttributes">
+    <GetFileHash Files="$(NativeSdkSourceDirectory)NativeSdkCostCalibration.cs" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="NativeSdkCostHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(NativeSdkSourceDirectory)NativeSdkIdentityDecoder.cs" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="NativeSdkDecoderHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(NativeSdkFeatureDecoderSource)" Algorithm="SHA256" Condition="'$(NativeSdkFeatureDecoderSource)' != ''">
+      <Output TaskParameter="Items" ItemName="NativeSdkFeatureDecoderHash" />
+    </GetFileHash>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>NativeSdkCostOptimize</_Parameter1>
+        <_Parameter2>$(Optimize)</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>NativeSdkCostSourceSha256</_Parameter1>
+        <_Parameter2>@(NativeSdkCostHash->'%(FileHash)')</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>NativeSdkIdentityDecoderSha256</_Parameter1>
+        <_Parameter2>@(NativeSdkDecoderHash->'%(FileHash)')</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(NativeSdkFeatureDecoderSource)' != ''">
+        <_Parameter1>NativeSdkFeatureDecoderSha256</_Parameter1>
+        <_Parameter2>@(NativeSdkFeatureDecoderHash->'%(FileHash)')</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+</Project>

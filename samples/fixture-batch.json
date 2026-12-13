@@ -1,0 +1,6 @@
+{
+  "fixtures": [
+    {"label":"first","platformDefinition":"Foundation_1x1","x":12500,"y":12500,"z":0,"rotation":0,"buildings":[]},
+    {"label":"second","platformDefinition":"Foundation_1x1","x":12503,"y":12500,"z":0,"rotation":1,"buildings":[]}
+  ]
+}

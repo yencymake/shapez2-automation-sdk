@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement or capability within the bridge/SDK scope
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: `shapez2-automation-sdk` focuses on discovering, invoking, waiting on, and verifying existing game or registered provider capabilities while preserving the fixed-test-save write gate.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Area
+      options:
+        - Bridge Protocol & Commands
+        - Shapez2Automation.Sdk / Shapez2Automation.Session
+        - Shapez2Automation.Contracts (Provider SDK)
+        - Shapez2AutomationModGate
+        - CLI / Runner / MCP
+        - Documentation & Samples
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What workflow or integration problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Which native game event/controller, provider contract, or SDK API should handle it?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Compatibility & Safety Considerations
+      description: Any write-gate, fail-closed, or cross-platform notes.

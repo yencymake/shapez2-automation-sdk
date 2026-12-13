@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(MultiTargetSdk)' != 'true'">net9.0</TargetFramework>
+    <TargetFrameworks Condition="'$(MultiTargetSdk)' == 'true'">net8.0;net9.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Shapez2Automation.Session</AssemblyName>
+    <RootNamespace>Shapez2Automation</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Shapez2Automation.Session</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>yencymake</Authors>
+    <Description>Session lifecycle, journaling, and probe orchestration SDK for Shapez 2 Automation Bridge (requires canonical Runner/Tooling checkout for game launch).</Description>
+    <PackageTags>shapez2;automation;sdk;session;modding</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/yencymake/shapez2-automation-sdk</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/yencymake/shapez2-automation-sdk</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" Condition="Exists('README.md')" />
+    <ProjectReference Include="../Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj" />
+    <Using Include="Shapez2AutomationBridge" />
+    <InternalsVisibleTo Include="shapez2-automation" />
+    <InternalsVisibleTo Include="shapez2-automation-tooling" />
+    <InternalsVisibleTo Include="Shapez2AutomationRunner" />
+    <InternalsVisibleTo Include="Shapez2Automation.Sdk.Tests" />
+  </ItemGroup>
+</Project>

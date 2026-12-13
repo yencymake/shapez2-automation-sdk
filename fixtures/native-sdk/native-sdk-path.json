@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "physicalOwnerReferencesQualified": true,
+  "profiles": [
+    {
+      "Id": "path:0",
+      "BuildingId": "path",
+      "SimulationType": "Game.Content.BuildingPath.Simulation.ConveyorPathSimulation",
+      "SimulationModuleVersionId": "5f628619-12c5-4b3f-a02f-bb266ad3bc91",
+      "LaneModuleVersionId": "cff473b1-1ee1-4e3b-a6db-6ed381800dd4",
+      "LaneType": "BeltPathLane",
+      "ItemSpacingStepsRaw": 1152597600000,
+      "ItemCapacity": 12,
+      "LengthStepsRaw": 13831171200000,
+      "SlotLengthStepsRaw": 1152597600000,
+      "StepRateRaw": 37800,
+      "NextLaneId": "",
+      "HasPreAcceptHook": false,
+      "HasAcceptHook": false,
+      "HasPostAcceptHook": false,
+      "HasPostHandoverHook": false,
+      "HasMaxStepClampHook": false
+    }
+  ],
+  "junctions": [],
+  "buildings": [
+    {
+      "id": "path",
+      "definition": "BeltDefaultForwardInternalVariant",
+      "rotatorMode": ""
+    }
+  ],
+  "ports": [
+    {
+      "input": true,
+      "stageId": "path:0"
+    },
+    {
+      "input": false,
+      "stageId": "path:0"
+    }
+  ],
+  "fixtureBasis": "Authored 12-slot plain path; spacing and raw StepRate 37800 use audited SDK capture units, not displayed items/second"
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/Shapez2Automation.Contracts/FeatureServiceRegistry.cs" Link="Contracts/FeatureServiceRegistry.cs" />
+    <Compile Include="../../../src/Shapez2Automation.Contracts/FeatureServiceSdk.cs" Link="Contracts/FeatureServiceSdk.cs" />
+  </ItemGroup>
+</Project>

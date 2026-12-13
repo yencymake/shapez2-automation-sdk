@@ -1,0 +1,171 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>10</LangVersion>
+    <RootNamespace>Shapez2AutomationBridge</RootNamespace>
+    <!-- Krafs.Publicizer emits IgnoresAccessChecksToAttribute, which collides with the copy bundled in ShapezShifter.dll -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(EnableFixtureExtensions)' == 'true'">
+    <DefineConstants>$(DefineConstants);BRIDGE_FIXTURE_EXTENSIONS</DefineConstants>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\artifacts\build-fixture\Shapez2AutomationBridge\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shapez2Automation.Contracts/FeatureServiceRegistry.cs" Link="Contracts/FeatureServiceRegistry.cs" />
+    <Compile Remove="testing\GeneratorQuota\**\*.cs" />
+    <Compile Include="testing\GeneratorQuota\**\*.cs" Condition="'$(EnableFixtureExtensions)' == 'true'" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputPath Condition="'$(EnableFixtureExtensions)' != 'true'">$(MSBuildThisFileDirectory)..\..\artifacts\build-candidate\Shapez2AutomationBridge\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(SPZ2_PATH)/Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="ShapezShifter">
+      <HintPath>$(SPZ2_SHIFTER)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MonoMod.RuntimeDetour">
+      <HintPath>$(SPZ2_WORKSHOP_CONTENT)\3542712030\MonoMod.RuntimeDetour.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SPZGameAssembly">
+      <HintPath>$(SPZ2_PATH)\SPZGameAssembly.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Core">
+      <HintPath>$(SPZ2_PATH)\Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core">
+      <HintPath>$(SPZ2_PATH)\Game.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Blueprint">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Blueprint.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Blueprint.Importer">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Blueprint.Importer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Blueprint.Exporter">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Blueprint.Exporter.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Content">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Content.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Map.Model">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Map.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Map">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Map.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Map.Layout">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Map.Layout.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Map.Layout.Model">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Map.Layout.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Map.Simulation">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Map.Simulation.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Simulation">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Simulation.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Coordinates">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Coordinates.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Core.Modding">
+      <HintPath>$(SPZ2_PATH)\Game.Core.Modding.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Orchestration">
+      <HintPath>$(SPZ2_PATH)\Game.Orchestration.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MainMenuAssembly">
+      <HintPath>$(SPZ2_PATH)\MainMenuAssembly.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Interaction">
+      <HintPath>$(SPZ2_PATH)\Game.Interaction.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Hud.View.Model">
+      <HintPath>$(SPZ2_PATH)\Game.Hud.View.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Content.Features">
+      <HintPath>$(SPZ2_PATH)\Game.Content.Features.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Game.Content">
+      <HintPath>$(SPZ2_PATH)\Game.Content.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SPZ2_PATH)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(SPZ2_PATH)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(SPZ2_PATH)\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(SPZ2_PATH)\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(SPZ2_PATH)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(SPZ2_PATH)\Unity.Mathematics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>$(SPZ2_PATH)\Unity.Collections.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ALINE">
+      <HintPath>$(SPZ2_PATH)\ALINE.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <None Update="manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PublicizeAll>true</PublicizeAll>
+    <PublicizerClearCacheOnClean>true</PublicizerClearCacheOnClean>
+    <PublicizerLogFilePath>logs/krafs.automation.log</PublicizerLogFilePath>
+  </PropertyGroup>
+</Project>

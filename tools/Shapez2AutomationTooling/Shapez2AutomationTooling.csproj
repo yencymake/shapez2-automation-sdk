@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>shapez2-automation-tooling</AssemblyName>
+    <RootNamespace>Shapez2AutomationTooling</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Session/Shapez2Automation.Session.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Cli/Shapez2Automation.Cli.csproj" />
+    <ProjectReference Include="../Shapez2AutomationSessionProbeFixture/Shapez2AutomationSessionProbeFixture.csproj" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/SessionBlueprintBuffer.cs" Link="SessionBlueprintBuffer.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Contracts/TransientBooleanOverride.cs" Link="TransientBooleanOverride.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/Transport/TestSaveProfile.cs" Link="TestSaveProfile.cs" />
+    <Compile Include="../Shapez2InternalBlueprintProbe/ProbeResponseExpectation.cs" Link="ProbeResponseExpectation.cs" />
+    <InternalsVisibleTo Include="Shapez2Automation.Sdk.Tests" />
+    <Using Include="Shapez2Automation" />
+    <Using Include="Shapez2AutomationBridge" />
+  </ItemGroup>
+</Project>

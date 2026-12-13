@@ -1,0 +1,27 @@
+{
+  "Name": "local.Shapez2AutomationBridge",
+  "Version": "0.1.0",
+  "Title": "Shapez 2 Automation Bridge",
+  "Description": "Local file-command automation bridge for Shapez 2 debugging.",
+  "Author": "yencymake",
+  "SavedModVersionCompabilityRangeWithSelf": "<0.2.0",
+  "GameVersionSupportRange": "*",
+  "AffectsSaveGames": false,
+  "DisablesAchievements": false,
+  "Conflicts": [],
+  "Assemblies": [
+    "Shapez2AutomationBridge.dll"
+  ],
+  "Dependencies": [
+    {
+      "ModId": "steam:3542611357",
+      "ModTitle": "Shapez Shifter",
+      "Version": "1.2.*"
+    },
+    {
+      "ModId": "steam:3542712030",
+      "ModTitle": "MonoMod.RuntimeDetour",
+      "Version": ">=25.2.3"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(MultiTargetSdk)' != 'true'">net9.0</TargetFramework>
+    <TargetFrameworks Condition="'$(MultiTargetSdk)' == 'true'">net8.0;net9.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Shapez2Automation.Sdk</AssemblyName>
+    <RootNamespace>Shapez2Automation</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Shapez2Automation.Sdk</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>yencymake</Authors>
+    <Description>Standalone .NET Client SDK for Shapez 2 Automation Bridge.</Description>
+    <PackageTags>shapez2;automation;sdk;modding</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/yencymake/shapez2-automation-sdk</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/yencymake/shapez2-automation-sdk</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" Condition="Exists('README.md')" />
+    <Compile Include="../Shapez2AutomationBridge/Transport/AtomicFilePublication.cs" Link="Transport/AtomicFilePublication.cs" />
+    <Using Include="Shapez2AutomationBridge" />
+    <InternalsVisibleTo Include="Shapez2Automation.Session" />
+    <InternalsVisibleTo Include="shapez2-automation" />
+    <InternalsVisibleTo Include="shapez2-automation-tooling" />
+    <InternalsVisibleTo Include="Shapez2AutomationRunner" />
+    <InternalsVisibleTo Include="Shapez2Automation.Sdk.Tests" />
+  </ItemGroup>
+</Project>

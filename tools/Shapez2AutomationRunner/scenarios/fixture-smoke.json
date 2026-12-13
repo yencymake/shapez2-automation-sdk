@@ -1,0 +1,11 @@
+{
+  "name": "generic-fixture-smoke",
+  "description": "Place a generic source/trash fixture, verify the island exists, optionally capture a screenshot, then clean it up.",
+  "type": "fixture-smoke",
+  "fixtureFiles": [
+    "../fixtures/demo-source-trash.json"
+  ],
+  "captureScreenshot": true,
+  "screenshotDirectory": "../../../artifacts/automation-demo",
+  "cleanup": true
+}

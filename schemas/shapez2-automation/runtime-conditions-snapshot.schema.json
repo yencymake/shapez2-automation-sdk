@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shapez2-automation.local/schemas/runtime-conditions-snapshot.schema.json",
+  "title": "Shapez 2 Runtime Conditions Snapshot",
+  "type": "object",
+  "required": ["observationStatus"],
+  "allOf": [
+    {
+      "if": { "properties": { "observationStatus": { "const": "observed" } }, "required": ["observationStatus"] },
+      "then": { "required": ["bridgeInstanceId", "bridgeProcessId", "sampledUnixMs", "applicationFocused", "window", "frame", "simulation", "graphicsActual", "performance"] }
+    },
+    {
+      "if": { "properties": { "observationStatus": { "const": "unsupported" } }, "required": ["observationStatus"] },
+      "then": { "required": ["reason"] }
+    }
+  ],
+  "properties": {
+    "observationStatus": { "type": "string", "enum": ["observed", "unsupported"] },
+    "reason": { "type": ["string", "null"] },
+    "bridgeInstanceId": { "type": ["string", "null"] },
+    "bridgeProcessId": { "type": ["integer", "null"], "minimum": 0 },
+    "savegameInternalUuid": { "type": ["string", "null"] },
+    "sampledUnixMs": { "type": "integer", "minimum": 0 },
+    "applicationFocused": { "type": ["boolean", "null"] },
+    "applicationFocusSource": { "type": ["string", "null"] },
+    "window": {
+      "type": ["object", "null"],
+      "properties": {
+        "observable": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "handle": { "type": ["integer", "null"] },
+        "ownerProcessId": { "type": ["integer", "null"] },
+        "visible": { "type": ["boolean", "null"] },
+        "minimized": { "type": ["boolean", "null"] },
+        "foreground": {
+          "type": ["boolean", "null"],
+          "description": "Whether the game process owns the Windows foreground window. Null means no owner was observed."
+        }
+      },
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": ["object", "null"],
+      "properties": {
+        "count": { "type": ["integer", "null"] },
+        "monotonicTimestamp": { "type": ["integer", "null"] },
+        "monotonicFrequency": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "simulation": {
+      "type": ["object", "null"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "ticks": { "type": ["integer", "null"] },
+        "tickUnit": { "type": ["string", "null"] },
+        "ticksPerSecond": { "type": ["integer", "null"] },
+        "timeSource": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "graphicsActual": {
+      "type": ["object", "null"],
+      "properties": {
+        "vSyncCount": { "type": ["integer", "null"] },
+        "targetFrameRate": { "type": ["integer", "null"] },
+        "source": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": ["object", "null"],
+      "required": ["status", "policy", "reason"],
+      "properties": {
+        "status": { "type": "string", "enum": ["comparable", "not-comparable", "not-evaluated"] },
+        "policy": { "type": "string" },
+        "reason": { "type": "string" },
+        "wallSeconds": { "type": ["number", "null"], "minimum": 0 },
+        "frameDelta": { "type": ["integer", "null"] },
+        "framesPerSecond": { "type": ["number", "null"], "minimum": 0 },
+        "frameRateReason": { "type": ["string", "null"] },
+        "simulationTickDelta": { "type": ["integer", "null"], "minimum": 0 },
+        "simulationSeconds": { "type": ["number", "null"], "minimum": 0 },
+        "simulationTicksPerWallSecond": { "type": ["number", "null"], "minimum": 0 },
+        "simulationRateReason": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

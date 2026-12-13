@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  windows-ci:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+
+      - name: Check trailing whitespace and line endings
+        run: git diff --check 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --
+
+      - name: Build portable solution (no game install required)
+        run: dotnet build Shapez2AutomationSdk.Portable.sln --nologo
+
+      - name: Build multi-target SDK and Session (net8.0 and net9.0)
+        run: |
+          dotnet build src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj -p:MultiTargetSdk=true --nologo
+          dotnet build src/Shapez2Automation.Session/Shapez2Automation.Session.csproj -p:MultiTargetSdk=true --nologo
+
+      - name: Run offline xUnit SDK and contract tests
+        run: dotnet test Shapez2AutomationSdk.Portable.sln --filter "Category!=GameDependent" --no-build --nologo
+
+      - name: Toolchain policy check
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- toolchain-check
+
+      - name: Schema and contract validation
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- validate
+
+      - name: MCP smoke test
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- mcp-smoke
+
+      - name: Pack NuGet packages
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- pack-nuget
+
+      - name: Runner scenarios and dry-run
+        run: |
+          dotnet run --no-build --project tools/Shapez2AutomationRunner -- list-scenarios
+          dotnet run --no-build --project tools/Shapez2AutomationRunner -- dry-run tools/Shapez2AutomationRunner/scenarios/fixture-smoke.json
+
+  linux-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+
+      - name: Check trailing whitespace and line endings
+        run: git diff --check 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --
+
+      - name: Build portable solution (no game install required)
+        run: dotnet build Shapez2AutomationSdk.Portable.sln --nologo
+
+      - name: Build multi-target SDK and Session (net8.0 and net9.0)
+        run: |
+          dotnet build src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj -p:MultiTargetSdk=true --nologo
+          dotnet build src/Shapez2Automation.Session/Shapez2Automation.Session.csproj -p:MultiTargetSdk=true --nologo
+
+      - name: Run offline xUnit SDK and contract tests
+        run: dotnet test Shapez2AutomationSdk.Portable.sln --filter "Category!=GameDependent" --no-build --nologo
+
+      - name: Toolchain policy check
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- toolchain-check
+
+      - name: Schema and contract validation
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- validate
+
+      - name: Pack NuGet packages
+        run: dotnet run --no-build --project tools/Shapez2AutomationTooling -- pack-nuget

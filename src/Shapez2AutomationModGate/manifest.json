@@ -1,0 +1,22 @@
+{
+  "Name": "local.Shapez2AutomationModGate",
+  "Version": "0.1.0",
+  "Title": "Shapez 2 Automation Mod Gate",
+  "Description": "Lightweight pre-load gate to skip disabled local or Workshop mods without moving files or unsubscribing.",
+  "Author": "yencymake",
+  "SavedModVersionCompabilityRangeWithSelf": "<0.2.0",
+  "GameVersionSupportRange": "*",
+  "AffectsSaveGames": false,
+  "DisablesAchievements": false,
+  "Conflicts": [],
+  "Assemblies": [
+    "Shapez2AutomationModGate.dll"
+  ],
+  "Dependencies": [
+    {
+      "ModId": "steam:3542712030",
+      "ModTitle": "MonoMod.RuntimeDetour",
+      "Version": ">=25.2.3"
+    }
+  ]
+}

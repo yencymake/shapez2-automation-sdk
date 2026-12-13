@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Shapez2AutomationSessionProbeFixture</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Shapez2Automation.Sdk/Shapez2Automation.Sdk.csproj" />
+    <ProjectReference Include="../../src/Shapez2Automation.Session/Shapez2Automation.Session.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <PublicizeAll>true</PublicizeAll>
+    <Optimize>true</Optimize>
+    <!-- Krafs.Publicizer emits IgnoresAccessChecksToAttribute in both NativeSdkReference and Shapez2Automation.NativeSdk -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Shapez2AutomationBridge/Adapters/NativeBuildingConfigurationEditor.cs" Link="NativeBuildingConfigurationEditor.cs" />
+    <Compile Include="../../src/Shapez2AutomationBridge/testing/GeneratorQuota/NativeGeneratorQuota.cs" Link="NativeGeneratorQuota.cs" />
+    <ProjectReference Include="../../src/Shapez2Automation.NativeSdk/Shapez2Automation.NativeSdk.csproj" />
+    <Using Include="Shapez2AutomationBridge" />
+    <Using Include="Shapez2Automation.NativeSdk" />
+    <Reference Include="Core"><HintPath>$(SPZ2_PATH)/Core.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(SPZ2_PATH)/Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="Game.Core"><HintPath>$(SPZ2_PATH)/Game.Core.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Content"><HintPath>$(SPZ2_PATH)/Game.Core.Content.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Coordinates"><HintPath>$(SPZ2_PATH)/Game.Core.Coordinates.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Map.Simulation"><HintPath>$(SPZ2_PATH)/Game.Core.Map.Simulation.dll</HintPath></Reference>
+    <Reference Include="Game.Core.Simulation"><HintPath>$(SPZ2_PATH)/Game.Core.Simulation.dll</HintPath></Reference>
+    <Reference Include="Game.Content.Features"><HintPath>$(SPZ2_PATH)/Game.Content.Features.dll</HintPath></Reference>
+    <Reference Include="Game.Content"><HintPath>$(SPZ2_PATH)/Game.Content.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SPZ2_PATH)/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="SPZGameAssembly"><HintPath>$(SPZ2_PATH)/SPZGameAssembly.dll</HintPath></Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup><None Include="../../fixtures/native-sdk/native-sdk-path.json" Link="fixtures/native-sdk-path.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

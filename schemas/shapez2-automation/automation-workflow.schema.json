@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shapez2-automation.local/schemas/automation-workflow.schema.json",
+  "title": "Session workflow and explicit transformation matrix",
+  "type": "object", "required": ["steps"], "additionalProperties": false,
+  "properties": {
+    "matrix": {"type": "object", "additionalProperties": {"type": "array", "minItems": 1, "maxItems": 64}},
+    "steps": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/step"}},
+    "cleanup": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "step": {
+      "type": "object", "required": ["op"], "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "op": {"type": "string", "minLength": 1},
+        "parameters": {"type": "object"},
+        "assert": {"type": "array", "items": {
+          "type": "object", "required": ["path", "equals"], "additionalProperties": false,
+          "properties": {"path": {"type": "string", "minLength": 1}, "equals": {}}
+        }}
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native graphics settings snapshot data",
+  "type": "object",
+  "required": [
+    "snapshotToken",
+    "options",
+    "preserved",
+    "controlPath",
+    "settingsModule",
+    "nativePreset",
+    "presetChangesPreservedItems",
+    "consumerTopology"
+  ],
+  "properties": {
+    "snapshotToken": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Session/process token; null for capture=false. Consumed after successful restore; retained after failure."
+    },
+    "controlPath": {
+      "const": "read-only"
+    },
+    "settingsModule": {
+      "type": "string"
+    },
+    "nativePreset": {
+      "const": "minimal"
+    },
+    "presetChangesPreservedItems": {
+      "const": false
+    },
+    "preserved": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "currentValue",
+          "allowedValues",
+          "actualValue",
+          "effective",
+          "requiresRestart",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "antialiasing",
+              "shader-quality",
+              "ambient-occlusion",
+              "shadow-quality",
+              "background-details",
+              "island-details",
+              "building-details",
+              "chromatic-aberration",
+              "vignette",
+              "anisotropic-filtering",
+              "post-processing",
+              "interface-effects"
+            ]
+          },
+          "currentValue": {
+            "type": "string"
+          },
+          "allowedValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          },
+          "actualValue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective": {
+            "type": "boolean",
+            "description": "Compatibility alias for appliedMatchesRequested; true means requested and applied values match, not that an effect is enabled."
+          },
+          "appliedMatchesRequested": {
+            "type": "boolean",
+            "description": "True when the requested setting matches its actual applied value."
+          },
+          "requiresRestart": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "consumerTopology": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
