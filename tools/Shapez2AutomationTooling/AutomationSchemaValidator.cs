@@ -130,9 +130,9 @@ internal static class AutomationSchemaValidator
 
     private static readonly string[] ProfileOnlyLiterals =
     [
-        "shapez2-1.2.0-rc3-coordinate-placement-v1",
-        "\"1.2.0-rc3\"",
-        "\"6000.3.19f1 (7689f4515d75)\"",
+        "shapez2-1.3.0-rc1-coordinate-placement-v1",
+        "\"1.3.0-rc1\"",
+        "\"6000.3.28f1 (8f082d2fe476)\"",
     ];
 
     internal sealed record ValidationResult(
@@ -551,7 +551,7 @@ internal static class AutomationSchemaValidator
     {
         foreach (string marker in new[] { "CoordinateBlueprintPlacementCompatibilityProfile", "CoordinateBlueprintPlacementCompatibilityGate", "CurrentProfileId", "VerifyRuntimeIdentity", "VerifyActivePlacerStructure" })
             Require(compatibility.Contains(marker, StringComparison.Ordinal), $"compatibility profile marker missing: {marker}");
-        foreach (string marker in new[] { "FileVersionInfo", "SHA256", "VerifyTextFile(", "VerifyFile(", "ExpectedTrackerCount", "ExpectedProcessorCount", "shapez2-1.2.0-rc3-coordinate-placement-v1" })
+        foreach (string marker in new[] { "FileVersionInfo", "SHA256", "VerifyTextFile(", "VerifyFile(", "ExpectedTrackerCount", "ExpectedProcessorCount", "shapez2-1.3.0-rc1-coordinate-placement-v1" })
             Require(!controller.Contains(marker, StringComparison.Ordinal), $"profile implementation leaked into controller: {marker}");
 
         HashSet<string> hashes = Regex.Matches(compatibility, "[A-F0-9]{64}")

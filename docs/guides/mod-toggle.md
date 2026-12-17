@@ -30,7 +30,7 @@ Common path flags: `--data-dir PATH` (defaults to `SPZ2_PERSISTENT` / `%USERPROF
 
 When you need to selectively disable Steam Workshop mods—or skip local mods without moving directories—install `src/Shapez2AutomationModGate` (shipped in `mod-gate/` in release ZIPs):
 
-- **How it works**: Depends solely on `steam:3542712030` (`MonoMod.RuntimeDetour`), initializing ahead of HarmonyX / ShapezShifter and downstream mods. It hooks `ModLoader.TryLoadingModAssemblies` and skips `Assembly.LoadFrom` + `IMod` instantiation for matched mods while returning `true`, leaving `_NotLoadedMods` clean so **no missing-mod popup appears and no folders or subscriptions change**.
+- **How it works**: Depends solely on `steam:3542712030` (`MonoMod.RuntimeDetour`), initializing ahead of HarmonyX / ShapezShifter and downstream mods. It hooks `Game.Core.Modding.Loading.ModAssemblyLoader.TryLoadingModAssemblies` and skips `Assembly.LoadFrom` + `IMod` instantiation for matched mods while returning `true`, leaving `_NotLoadedMods` clean so **no missing-mod popup appears and no folders or subscriptions change**.
 - **Native Multi-Language UI Toggle**: Clones Shapez 2's native `HUDToggleControl` directly onto each `HUDModMenuEntry` row in the main-menu Mods screen (falling back cleanly to a minimal sliced button only if no native template exists) and reads `Core.Localization` to display English (default), Simplified Chinese, or Traditional Chinese restart suffixes:
   - Protected core modules (`local:Shapez2AutomationModGate` and `steam:3542712030`) lock non-interactable.
   - Toggling any other mod atomically updates `disabled-mods.txt` and displays `[Disable on restart]`, `[Disabled]`, or `[Enable on restart]` (localized when running in Chinese).

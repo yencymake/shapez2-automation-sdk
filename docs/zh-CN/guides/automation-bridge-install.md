@@ -24,7 +24,7 @@ dotnet run --project tools/Shapez2AutomationTooling -- restore-bridge --installa
 
 ## 前置条件
 
-- Shapez 2（当前已审计 `1.2.0-rc3`）
+- Shapez 2（当前已审计 `1.3.0-rc1`）
 - Shapez Shifter `1.2.*`（`steam:3542611357`）
 - MonoMod.RuntimeDetour `>=25.2.3`（`steam:3542712030`，`Shapez2AutomationBridge` 与 `Shapez2AutomationModGate` 共用依赖）
 - .NET 9 SDK（见根目录 `global.json`；`Shapez2Automation.Sdk` 与 `Shapez2Automation.Session` 另支持 `net8.0;net9.0` 双目标打包）

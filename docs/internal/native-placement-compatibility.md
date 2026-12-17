@@ -88,7 +88,7 @@ untouched.
 
 ## Current status
 
-The `Shapez 2 1.2.0-rc3` profile was audited on 2026-08-15. Static assembly
+The `Shapez 2 1.3.0-rc1` profile was audited on 2026-12-17. Static assembly
 inspection, bridge build, schema validation, Runner dry-run, and release gates
 are required evidence. Fixed-save controller placement, UI/controller
 equivalence, action history, undo, and cleanup remain live acceptance work and

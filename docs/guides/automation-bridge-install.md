@@ -24,7 +24,7 @@ dotnet run --project tools/Shapez2AutomationTooling -- restore-bridge --installa
 
 ## Prerequisites
 
-- Shapez 2 (currently audited: `1.2.0-rc3`)
+- Shapez 2 (currently audited: `1.3.0-rc1`)
 - Shapez Shifter `1.2.*` (`steam:3542611357`)
 - MonoMod.RuntimeDetour `>=25.2.3` (`steam:3542712030`, shared by `Shapez2AutomationBridge` and `Shapez2AutomationModGate`)
 - .NET 9 SDK (see root `global.json`; `Shapez2Automation.Sdk` and `Shapez2Automation.Session` also multi-target `net8.0;net9.0`)

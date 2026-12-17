@@ -205,7 +205,7 @@ internal static class NativeSdkCapturedSuite
         Require(actualUpdate.DeclaringType==genericSplitterType,"actual SDK Splitter1To2Simulation inherits the audited generic Update implementation");
         FieldInfo splitStateField=FindField(splitter.GetType(),"State");
         Require(splitStateField?.FieldType==typeof(PrioritySplitterSimulationState) &&
-            splitStateField.FieldType.Module.ModuleVersionId.ToString("D")=="5f628619-12c5-4b3f-a02f-bb266ad3bc91",
+            splitStateField.FieldType.Module.ModuleVersionId.ToString("D")=="bf489bf4-be05-445d-812a-5dae97f7b832",
             "actual SDK splitter State field type and content MVID");
         Require(PlatformWorkloadJunctionStateReader.TryRead(splitter,"Splitter1To2Simulation",out PlatformWorkloadJunctionState splitSnapshot,out string splitError),"actual SDK splitter junction reader: "+splitError);
         Require(splitSnapshot.Priority==1 && splitSnapshot.Current==null && splitSnapshot.Preferred==null,"actual SDK splitter PrioritizedIndex captured exactly");
@@ -240,7 +240,7 @@ internal static class NativeSdkCapturedSuite
         var mergerSimulation=(MergerSimulation)merger;
         FieldInfo mergeStateField=FindField(merger.GetType(),"State");
         Require(mergeStateField?.FieldType==typeof(MergerSimulationState) &&
-            mergeStateField.FieldType.Module.ModuleVersionId.ToString("D")=="5f628619-12c5-4b3f-a02f-bb266ad3bc91",
+            mergeStateField.FieldType.Module.ModuleVersionId.ToString("D")=="bf489bf4-be05-445d-812a-5dae97f7b832",
             "actual SDK merger State field type and content MVID");
         Require(PlatformWorkloadJunctionStateReader.TryRead(merger,"MergerSimulation",out PlatformWorkloadJunctionState mergeSnapshot,out string mergeError),"actual SDK merger junction reader: "+mergeError);
         Require(mergeSnapshot.Priority==null && mergeSnapshot.Current==1 && mergeSnapshot.Preferred==0,"actual SDK merger CurrentInputIndex and PreferredInputIndex captured exactly");

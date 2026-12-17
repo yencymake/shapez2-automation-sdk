@@ -13,11 +13,11 @@ namespace Shapez2AutomationBridge;
 // the audited consumers; it never writes Unity rendering state or preferences.
 internal sealed class NativeGraphicsSettingsAdapter
 {
-    private static readonly Guid SettingsModule = new Guid("e28180c4-b9eb-451f-9843-74884d821060");
-    private static readonly Guid SessionModule = new Guid("abc00d58-e794-4590-86eb-7a4007737c67");
-    private static readonly Guid UrpModule = new Guid("1c26cbb5-d17e-49db-bd9a-cb180acad299");
-    private static readonly Guid RenderCoreModule = new Guid("3159f9ec-9393-4df3-b348-3058efc20b27");
-    private static readonly Guid HbaoModule = new Guid("fb39215d-e66c-4080-9f9f-eb2ce2ee081a");
+    private static readonly Guid SettingsModule = new Guid("8fde1957-1b7d-40de-bb7f-3c181443af26");
+    private static readonly Guid SessionModule = new Guid("b3e944d8-9aba-4add-bf51-cc2b1dd5fbfd");
+    private static readonly Guid UrpModule = new Guid("1faa0cc6-ebe8-4e06-9d8e-e2d7ae788649");
+    private static readonly Guid RenderCoreModule = new Guid("79ead759-1b1d-406f-85ff-b2f2b5b82e20");
+    private static readonly Guid HbaoModule = new Guid("0e67c8ae-816e-4b17-867c-dc8c3f71cb06");
     private readonly Dictionary<string, Saved> snapshots = new Dictionary<string, Saved>();
     private sealed class Saved
     {

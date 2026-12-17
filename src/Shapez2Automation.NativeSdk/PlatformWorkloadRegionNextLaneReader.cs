@@ -6,7 +6,7 @@ namespace Shapez2Automation.NativeSdk;
 
 internal static class PlatformWorkloadRegionNextLaneReader
 {
-    private const string LaneMvid = "cff473b1-1ee1-4e3b-a6db-6ed381800dd4";
+    private const string LaneMvid = "620d9886-07b7-4052-af05-21327d681c30";
     private const string FastLaneFullName = "Game.Core.Belts.BeltPath.FastBeltPathLane";
 
     internal static bool TryRead(IItemLane lane, out IItemReceiver receiver, out string error)

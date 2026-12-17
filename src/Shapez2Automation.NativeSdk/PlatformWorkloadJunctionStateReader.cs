@@ -14,7 +14,7 @@ internal sealed class PlatformWorkloadJunctionState
 // field, content MVID, and junction arbitration members are checked identically.
 internal static class PlatformWorkloadJunctionStateReader
 {
-    private const string ContentMvid = "5f628619-12c5-4b3f-a02f-bb266ad3bc91";
+    private const string ContentMvid = "bf489bf4-be05-445d-812a-5dae97f7b832";
 
     internal static bool TryRead(object simulation, string simulationType, out PlatformWorkloadJunctionState result, out string error)
     {

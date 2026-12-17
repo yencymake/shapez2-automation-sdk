@@ -29,7 +29,7 @@ internal sealed class PlatformWorkloadLaneSlotSnapshot
 // bridge is exercised against constructed SDK lane instances.
 internal static class PlatformWorkloadLaneSnapshotReader
 {
-    private const string LaneMvid = "cff473b1-1ee1-4e3b-a6db-6ed381800dd4";
+    private const string LaneMvid = "620d9886-07b7-4052-af05-21327d681c30";
 
     internal static PlatformWorkloadLaneSnapshot Capture(IItemLane lane, Func<IBeltItem, string> shapeCode)
     {

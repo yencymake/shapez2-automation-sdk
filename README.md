@@ -15,7 +15,7 @@ See [project split](docs/internal/project-split.md) for ownership boundaries and
   - **Windows** is the primary supported runtime for the in-game bridge mod, Runner, `Background` game launch, and default path discovery (`%USERPROFILE%\AppData\LocalLow\tobspr Games\shapez 2\Shapez2AutomationBridge`).
   - **Linux / macOS**: `Shapez2AutomationSdk.Portable.sln` (`Shapez2Automation.Sdk`, `Shapez2Automation.Session`, `Shapez2Automation.Contracts.Sources`, `Shapez2Automation.Cli`, `Shapez2AutomationMcp`, `Shapez2Automation.Sdk.Tests`, and C# samples) builds cross-platform on .NET 8/9 without a Shapez 2 installation, and can connect to an explicit `--root` / `SHAPEZ2_AUTOMATION_ROOT` directory.
 - **Tested game & mod baseline**:
-  - Shapez 2 `1.2.0-rc3` (Unity `6000.3.19f1`)
+  - Shapez 2 `1.3.0-rc1` (Unity `6000.3.28f1`)
   - Shapez Shifter (`steam:3542611357`, `1.2.*`)
   - MonoMod.RuntimeDetour (`steam:3542712030`, `>=25.2.3`)
   - Native coordinate placement and MVID-bound diagnostic hooks fail closed on un-audited game updates until a new compatibility profile is audited (see [compatibility](docs/guides/automation-bridge-compatibility.md) and [native placement compatibility](docs/internal/native-placement-compatibility.md)).

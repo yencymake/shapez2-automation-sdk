@@ -15,7 +15,7 @@ Shapez 2 Automation SDK（`shapez2-automation-sdk`）是面向 Shapez 2 Mod 作�
   - **Windows** 为游戏内桥 Mod、Runner、`Background` 启动模式及默认路径自动发现（`%USERPROFILE%\AppData\LocalLow\tobspr Games\shapez 2\Shapez2AutomationBridge`）的主要运行环境。
   - **Linux / macOS**：`Shapez2AutomationSdk.Portable.sln`（包含 `Shapez2Automation.Sdk`、`Shapez2Automation.Session`、`Shapez2Automation.Contracts.Sources`、`Shapez2Automation.Cli`、`Shapez2AutomationMcp`、`Shapez2Automation.Sdk.Tests` 与 C# 示例）可在不安装 Shapez 2 的情况下跨平台编译与离线测试，并可通过显式 `--root` / `SHAPEZ2_AUTOMATION_ROOT` 对接自定义传输目录。
 - **已验证游戏与 Mod 基线**：
-  - Shapez 2 `1.2.0-rc3`（Unity `6000.3.19f1`）
+  - Shapez 2 `1.3.0-rc1`（Unity `6000.3.28f1`）
   - Shapez Shifter（`steam:3542611357`，`1.2.*`）
   - MonoMod.RuntimeDetour（`steam:3542712030`，`>=25.2.3`）
   - 游戏更新后，原生坐标放置及 MVID 绑定的诊断读取会 fail-closed 拒绝运行，直到完成新版本兼容性审计（参见 [兼容性说明](docs/zh-CN/guides/automation-bridge-compatibility.md) 与 [原生放置兼容性](docs/internal/native-placement-compatibility.md)）。

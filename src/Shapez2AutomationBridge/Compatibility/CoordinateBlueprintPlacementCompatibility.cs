@@ -12,7 +12,7 @@ namespace Shapez2AutomationBridge;
 
 internal sealed class CoordinateBlueprintPlacementCompatibilityProfile
 {
-    internal const string CurrentProfileId = "shapez2-1.2.0-rc3-coordinate-placement-v1";
+    internal const string CurrentProfileId = "shapez2-1.3.0-rc1-coordinate-placement-v1";
     internal const int ExpectedTrackerCount = 7;
     internal const int ExpectedProcessorCount = 14;
 
@@ -29,20 +29,20 @@ internal sealed class CoordinateBlueprintPlacementCompatibilityProfile
     internal static CoordinateBlueprintPlacementCompatibilityProfile Current { get; } =
         new CoordinateBlueprintPlacementCompatibilityProfile(
             CurrentProfileId,
-            "1.2.0-rc3",
-            "6000.3.19f1 (7689f4515d75)",
+            "1.3.0-rc1",
+            "6000.3.28f1 (8f082d2fe476)",
             new CompatibilityFileIdentity(
                 667136,
-                "BA0C61D2DD9A6EDC578998DCB4A86821B92903EEE417D73CE1EE67BC578F14EC"),
+                "0AC6872ECC9DCA264DC6525D48C6E89FF66C834DAD9B723B72815605AB86DAFA"),
             new CompatibilityFileIdentity(
-                2853376,
-                "E29260FFF4ECF62E3DE244F956F14A1095F34E5B8A7D54F35ACAC1F8EF806A59"),
+                2618368,
+                "9B2587D55834BEDA4DE9D7A275B7E613D06A7B6DD78CEFFA79C27D0683C7EAFC"),
             new CompatibilityFileIdentity(
-                154112,
-                "4E2B02E027395251DD9FE4FA2528C64723818B8062917B431BCFE3A5EC9B9C5D"),
+                144384,
+                "4EA30F3D80BE21E67BF16B43ED026FACAC3C83CE37B70AF886B6E2738E836A0D"),
             new CompatibilityFileIdentity(
-                471552,
-                "D4760D581D8DD588B28C57BBADD865C29F89E211348B8D31A48DBB5CCAB4192F"),
+                449024,
+                "4D81D693DEA4AEA47F1284AA6400FEBF531E68DEED549DCABAC9956452AC59C8"),
             new[]
             {
                 "MousePlacementTracker", "DisableViewportOtherLayerDuringDragTracker", "BlueprintRotatePlacementTracker",

@@ -3,7 +3,7 @@
 ## Active Baseline (`0.1.0` Preview)
 
 - **Command Surface**: `71` production bridge commands (`44` `stable`, `27` `experimental`) across 9 typed domains (`Meta`, `Islands`, `Buildings`, `Blueprints`, `Viewport`, `Graphics`, `Features`, `Diagnostics`, `Ui`).
-- **Tested Game & Mod Baseline**: Shapez 2 `1.2.0-rc3` (Unity `6000.3.19f1`), Shapez Shifter (`steam:3542611357`, `1.2.*`), and MonoMod.RuntimeDetour (`steam:3542712030`, `>=25.2.3`).
+- **Tested Game & Mod Baseline**: Shapez 2 `1.3.0-rc1` (Unity `6000.3.28f1`), Shapez Shifter (`steam:3542611357`, `1.2.*`), and MonoMod.RuntimeDetour (`steam:3542712030`, `>=25.2.3`).
 - **Pre-Load Mod Gate**: `Shapez2AutomationModGate` provides a native `HUDToggleControl` switch on `HUDModMenuEntry` with automatic game-language selection (English default, Simplified Chinese, Traditional Chinese).
 - **Documentation**: Bilingual structure with English primary docs ([`README.md`](../README.md), [`docs/README.md`](README.md), `docs/guides/*.md`) and a Simplified Chinese mirror (`README.zh-CN.md`, `docs/zh-CN/`).
 
@@ -18,7 +18,7 @@
   - `pack-nuget` produces all 3 `.nupkg` packages (`Shapez2Automation.Sdk`, `Shapez2Automation.Session`, `Shapez2Automation.Contracts.Sources`); `build-release` / `verify-release` / `verify-release-cli` verify standalone ZIP compilation and MCP framing outside the repo.
 - **Live Fixed-Save Smoke Status**:
   - Live fixed-save checks are run separately via the canonical Runner (`Background` launch mode) against an isolated `test-save.txt` savegame, covering `doctor`, `capabilities`, read/write SDK domains, `--skip-main-menu` direct boot opt-in, `Shapez2AutomationModGate` hook registration, and clean `session-close` / `session-audit` teardown.
-  - **Pending manual check**: Visual layout review of the cloned native `HUDToggleControl` switch inside the in-game main-menu Mods screen remains pending interactive inspection.
+  - **Pending live/manual checks**: Re-running the fixed-save live smoke suite against Shapez 2 `1.3.0-rc1` (offline builds and game-assembly `verify` checks pass on `1.3.0-rc1`), and visual layout review of the cloned native `HUDToggleControl` switch inside the in-game main-menu Mods screen.
 
 ## Entry Points
 

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Core.Collections.Scoped;
 using Game.Core.Modding;
+using Game.Core.Modding.Loading;
 using MonoMod.RuntimeDetour;
 using Shapez2AutomationModGate;
 using UnityEngine;
@@ -13,17 +13,17 @@ using ILogger = Core.Logging.ILogger;
 public sealed class Shapez2AutomationModGateMod : IMod
 {
     private delegate bool TryLoadingModAssembliesOriginal(
-        ModLoader self,
+        ModAssemblyLoader self,
         ModDefinition mod,
-        ScopedList<Assembly> assemblies,
+        ICollection<Assembly> assemblies,
         out string culpritAssembly,
         out Exception culpritException);
 
     private delegate bool TryLoadingModAssembliesDetour(
         TryLoadingModAssembliesOriginal original,
-        ModLoader self,
+        ModAssemblyLoader self,
         ModDefinition mod,
-        ScopedList<Assembly> assemblies,
+        ICollection<Assembly> assemblies,
         out string culpritAssembly,
         out Exception culpritException);
 
@@ -61,10 +61,10 @@ public sealed class Shapez2AutomationModGateMod : IMod
             return;
         }
 
-        MethodInfo target = typeof(ModLoader).GetMethod(
+        MethodInfo target = typeof(ModAssemblyLoader).GetMethod(
             "TryLoadingModAssemblies",
             BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
-            ?? throw new InvalidOperationException("Shapez2AutomationModGate: ModLoader.TryLoadingModAssemblies not found");
+            ?? throw new InvalidOperationException("Shapez2AutomationModGate: ModAssemblyLoader.TryLoadingModAssemblies not found");
 
         activeLogger = logger;
         activeDisabledSet = disabledSet;
@@ -82,9 +82,9 @@ public sealed class Shapez2AutomationModGateMod : IMod
 
     private static bool Detour_TryLoadingModAssemblies(
         TryLoadingModAssembliesOriginal original,
-        ModLoader self,
+        ModAssemblyLoader self,
         ModDefinition mod,
-        ScopedList<Assembly> assemblies,
+        ICollection<Assembly> assemblies,
         out string culpritAssembly,
         out Exception culpritException)
     {

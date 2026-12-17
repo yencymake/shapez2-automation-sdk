@@ -20,8 +20,8 @@ internal sealed partial class AutomationBridge
         var finalize = typeof(GameSessionOrchestrator).GetMethod("FinalizeLogicUpdate", flags | BindingFlags.Public, null, Type.EmptyTypes, null);
         var set = typeof(ResearchLinearUpgradeManager).GetMethod("SetLevel", flags, null,
             new[] { typeof(ResearchLinearUpgradeId), typeof(int) }, null);
-        if (typeof(GameSessionOrchestrator).Module.ModuleVersionId.ToString("D") != "abc00d58-e794-4590-86eb-7a4007737c67" ||
-            typeof(ResearchLinearUpgradeManager).Module.ModuleVersionId.ToString("D") != "e28180c4-b9eb-451f-9843-74884d821060" ||
+        if (typeof(GameSessionOrchestrator).Module.ModuleVersionId.ToString("D") != "b3e944d8-9aba-4add-bf51-cc2b1dd5fbfd" ||
+            typeof(ResearchLinearUpgradeManager).Module.ModuleVersionId.ToString("D") != "8fde1957-1b7d-40de-bb7f-3c181443af26" ||
             researchField?.FieldType != typeof(ResearchManager) || finalize == null || set?.ReturnType != typeof(void))
             throw new InvalidOperationException("Research fixture native API/build mismatch.");
         if (key.Length == 0 || !(researchField.GetValue(session) is ResearchManager research))

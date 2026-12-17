@@ -30,7 +30,7 @@
 
 当需要临时屏蔽 Steam 创意工坊 Mod 或避免在本地反复移动目录时，安装可选前置门卫 `src/Shapez2AutomationModGate`（发布包内 `mod-gate/`）：
 
-- **拦截机制**：仅依赖 `steam:3542712030`（`MonoMod.RuntimeDetour`），在拓扑序上先于依赖 HarmonyX / ShapezShifter 的 Mod 实例化；Hook `ModLoader.TryLoadingModAssemblies`，命中屏蔽规则时跳过 `Assembly.LoadFrom` 与 `IMod` 实例化并返回 `true`，因此**不写入 `_NotLoadedMods`、不弹出缺失依赖警告弹窗、不移动目录、也不退订工坊**。
+- **拦截机制**：仅依赖 `steam:3542712030`（`MonoMod.RuntimeDetour`），在拓扑序上先于依赖 HarmonyX / ShapezShifter 的 Mod 实例化；Hook `Game.Core.Modding.Loading.ModAssemblyLoader.TryLoadingModAssemblies`，命中屏蔽规则时跳过 `Assembly.LoadFrom` 与 `IMod` 实例化并返回 `true`，因此**不写入 `_NotLoadedMods`、不弹出缺失依赖警告弹窗、不移动目录、也不退订工坊**。
 - **游戏内原生多语言切换 UI**：在游戏主菜单 Mod 列表（`HUDModMenuEntry`）接入原生 `HUDToggleControl` 开关控件（模板不可用时自动降级为精简自适应按钮），并根据游戏 `Core.Localization` 当前语言自动显示英文（默认）、简体中文或繁体中文状态后缀：
   - 受保护核心模块（`local:Shapez2AutomationModGate` 与 `steam:3542712030`）置为不可交互；
   - 其余 Mod 点击后原子写入持久化清单并立即显示 `[Disable on restart]` / `[下次重启后禁用]`、`[Disabled]` / `[已禁用]`、`[Enable on restart]` / `[下次重启后启用]`。

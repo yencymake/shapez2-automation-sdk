@@ -19,7 +19,7 @@ namespace Shapez2AutomationBridge;
 
 internal sealed partial class AutomationBridge
 {
-    private const string RuntimeLaneModuleVersionId = "cff473b1-1ee1-4e3b-a6db-6ed381800dd4";
+    private const string RuntimeLaneModuleVersionId = "620d9886-07b7-4052-af05-21327d681c30";
     private const string RuntimeFastBeltPathLaneFullName = "Game.Core.Belts.BeltPath.FastBeltPathLane";
     private const int RuntimeBuildingSnapshotDefaultLimit = 200;
     private const int RuntimeBuildingSnapshotMaximumLimit = 2000;

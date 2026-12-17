@@ -118,8 +118,8 @@ internal sealed class NativeSdkReferenceGraph
     }
     internal static NativeSdkReferenceGraph Build(JObject capture,IShapeRegistry registry,IShapeIdManager ids,Func<string,ShapeItem> decode,JObject restored=null)
     {
-        Check(typeof(RotatorSimulation).Module.ModuleVersionId.ToString("D")=="5f628619-12c5-4b3f-a02f-bb266ad3bc91","machine version");
-        Check(typeof(DelayBeltLane).Module.ModuleVersionId.ToString("D")=="cff473b1-1ee1-4e3b-a6db-6ed381800dd4","lane version");
+        Check(typeof(RotatorSimulation).Module.ModuleVersionId.ToString("D")=="bf489bf4-be05-445d-812a-5dae97f7b832","machine version");
+        Check(typeof(DelayBeltLane).Module.ModuleVersionId.ToString("D")=="620d9886-07b7-4052-af05-21327d681c30","lane version");
         Check((bool)capture["ok"] && (bool)capture["physicalOwnerReferencesQualified"],"capture ownership qualification");
         var graph = new NativeSdkReferenceGraph();
         graph.sourceHash=Hash(capture.ToString(Newtonsoft.Json.Formatting.None));
@@ -138,8 +138,8 @@ internal sealed class NativeSdkReferenceGraph
         foreach (var group in profiles.GroupBy(p => (string)p["BuildingId"]))
         {
             var rows = group.ToArray(); string type = (string)rows[0]["SimulationType"];
-            Check(rows.All(p => (string)p["SimulationType"]==type && (string)p["SimulationModuleVersionId"]=="5f628619-12c5-4b3f-a02f-bb266ad3bc91" &&
-                (string)p["LaneModuleVersionId"]=="cff473b1-1ee1-4e3b-a6db-6ed381800dd4"),"uniform owner version");
+            Check(rows.All(p => (string)p["SimulationType"]==type && (string)p["SimulationModuleVersionId"]=="bf489bf4-be05-445d-812a-5dae97f7b832" &&
+                (string)p["LaneModuleVersionId"]=="620d9886-07b7-4052-af05-21327d681c30"),"uniform owner version");
             Check(rows.All(p => (long)p["ItemSpacingStepsRaw"]==LaneConstants.ItemSpacing.Value),"spacing units");
             foreach(var p in rows) {
                 bool accept=type=="MergerSimulation" || type=="RotatorSimulation" && (string)p["LaneType"]=="DelayBeltLane";

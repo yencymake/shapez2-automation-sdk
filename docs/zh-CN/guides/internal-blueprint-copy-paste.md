@@ -26,7 +26,7 @@ dotnet run --project .\src\Shapez2Automation.Cli\Shapez2Automation.Cli.csproj --
 
 - 每个 bridge 实例只保留最新一份导出编码与 `blueprintToken`，新复制覆盖旧 token；切换 session、返回主菜单或卸载时自动清空，不落盘、不跨存档复用。
 - `copy-selection` 调用原生 `StartIslandBlueprintPlacementFromPlayerSelection` 并通过当前 session exporter/importer 往返校验蓝图定义、坐标与配置字节。
-- `NativeBlueprintClipboardScope` 仅在原生事件同步作用域内暂时抑制已审计模块（`SPZGameAssembly` MVID `e28180c4-b9eb-451f-9843-74884d821060`、`Game.Hud` MVID `c0898f8e-038b-45b2-ac1c-a58f6a3c64a6`）的 `_Value` 内存标志位并在 `finally` 中恢复原值，**不触发设置通知或写盘持久化**；模块身份或字段不匹配时 fail-closed 拒绝执行。
+- `NativeBlueprintClipboardScope` 仅在原生事件同步作用域内暂时抑制已审计模块（`SPZGameAssembly` MVID `8fde1957-1b7d-40de-bb7f-3c181443af26`、`Game.Hud` MVID `9e2b36d1-241c-406c-87bb-a2ccf49fc065`）的 `_Value` 内存标志位并在 `finally` 中恢复原值，**不触发设置通知或写盘持久化**；模块身份或字段不匹配时 fail-closed 拒绝执行。
 - 自动化操作仍会按游戏原生逻辑消耗当前选择并推入蓝图历史（最多保留 20 项）。
 
 ## 验证入口

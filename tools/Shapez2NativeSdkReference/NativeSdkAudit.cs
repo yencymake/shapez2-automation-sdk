@@ -19,10 +19,10 @@ internal static class NativeSdkAudit
 
         var fingerprints = new List<AssemblyFingerprint>();
         foreach (var expected in new[] {
-            (Module: typeof(Game.Core.Simulation.Ticks).Module, Mvid: "125e0717-716b-482b-9ca7-9396452f5901", Sha: "436526e2211cbafd0ed1c7dc5345ac0fe49079a14e0d7ceeb5524f945acaffe2"),
-            (Module: typeof(RotatorSimulation).Module, Mvid: "5f628619-12c5-4b3f-a02f-bb266ad3bc91", Sha: "c8883c7d0448c3c312c13b5530104f595e63445c6b7c6727e821b2bfb956c823"),
-            (Module: typeof(DelayBeltLane).Module, Mvid: "cff473b1-1ee1-4e3b-a6db-6ed381800dd4", Sha: "c93f84ebe219d974b4aa778a73311c5d776ff6d5f90e48337671e0ee480bca07"),
-            (Module: typeof(Game.Core.Map.Simulation.Clustering.SimulationGraph).Module, Mvid: "2a27d110-1f87-472c-bf68-6632cdb99e55", Sha: "81bfef0b46c0e24c86f0ebb546f7f4edab6f623f48d5cccab16b7450a4a0194e") })
+            (Module: typeof(Game.Core.Simulation.Ticks).Module, Mvid: "3d3dfc93-a856-480b-8859-2966c91d00b5", Sha: "20df49d4e1ccd48890a2f713b498d9a14cc9adf758cfb7a1a3e00536bc151263"),
+            (Module: typeof(RotatorSimulation).Module, Mvid: "bf489bf4-be05-445d-812a-5dae97f7b832", Sha: "868b24c55ef3d34f73d79cae63657552a52a3e9cd7c0613153f29dcbc107655e"),
+            (Module: typeof(DelayBeltLane).Module, Mvid: "620d9886-07b7-4052-af05-21327d681c30", Sha: "2e762081876a5148f61b5547ccbe9bc5d68058183b66fb59a50ebdd01d258b6c"),
+            (Module: typeof(Game.Core.Map.Simulation.Clustering.SimulationGraph).Module, Mvid: "00acb5a1-77ee-4e18-b3c9-6e26124e0d89", Sha: "70e755896d444b34fea134ed584f51a6f1b57e1a8730fcbe5e74f479e2104616") })
         {
             string moduleId = expected.Module.ModuleVersionId.ToString("D");
             Require(moduleId == expected.Mvid,

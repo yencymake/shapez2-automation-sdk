@@ -6,10 +6,10 @@ namespace Shapez2AutomationBridge;
 
 internal static class NativeBlueprintClipboardScope
 {
-    // Audited 1.2.0-rc3: OnPlacementChange is synchronous; Value reads _Value.
+    // Audited 1.3.0-rc1: OnPlacementChange is synchronous; Value reads _Value.
     // A game update requires a new audit, not nearest-version or field fallback.
-    private static readonly Guid SettingsModule = new Guid("e28180c4-b9eb-451f-9843-74884d821060");
-    private static readonly Guid HistoryModule = new Guid("c0898f8e-038b-45b2-ac1c-a58f6a3c64a6");
+    private static readonly Guid SettingsModule = new Guid("8fde1957-1b7d-40de-bb7f-3c181443af26");
+    private static readonly Guid HistoryModule = new Guid("9e2b36d1-241c-406c-87bb-a2ccf49fc065");
     private const string HistoryType = "Game.HUD.BlueprintPlacement.HUDBlueprintHistory";
 
     internal static Action<Action> Prepare(GameSessionOrchestrator session)

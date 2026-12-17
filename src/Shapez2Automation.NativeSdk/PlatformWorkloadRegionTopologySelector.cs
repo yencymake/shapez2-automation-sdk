@@ -53,7 +53,7 @@ internal static class PlatformWorkloadRegionTopologySelector
         }
         FieldInfo field = distributor.GetType().GetField("NextLanes", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         if (distributor.GetType() != typeof(SplittingItemDistributor) ||
-            !string.Equals(distributor.GetType().Module.ModuleVersionId.ToString("D"), "5f628619-12c5-4b3f-a02f-bb266ad3bc91", StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(distributor.GetType().Module.ModuleVersionId.ToString("D"), "bf489bf4-be05-445d-812a-5dae97f7b832", StringComparison.OrdinalIgnoreCase) ||
             field?.FieldType != typeof(IItemReceiver[]) || field.GetValue(distributor) is not IItemReceiver[] values || values.Length != 2)
         {
             error = "splitter-next-lanes-field-or-values-not-audited";
